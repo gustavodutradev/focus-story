@@ -1,5 +1,6 @@
 import 'package:focus_story/core/routing/app_routes.dart';
 import 'package:focus_story/features/generations/presentation/timeline_item.dart';
+import 'package:focus_story/features/generations/presentation/widgets/content_image.dart';
 import 'package:focus_story/l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,17 +25,7 @@ class GenerationCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (cover != null)
-              AspectRatio(
-                aspectRatio: 16 / 9,
-                child: Image.asset(
-                  cover.assetPath,
-                  fit: BoxFit.cover,
-                  // A imagem ilustra; o nome no card já diz o que ela é.
-                  excludeFromSemantics: true,
-                  errorBuilder: (_, _, _) => const _CoverFallback(),
-                ),
-              ),
+            if (cover != null) ContentImage(credit: cover),
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -55,24 +46,6 @@ class GenerationCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// No lugar da imagem que não carregou: o card continua com o mesmo tamanho.
-class _CoverFallback extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return ColoredBox(
-      color: scheme.surfaceContainerHighest,
-      child: Icon(
-        Icons.directions_car_outlined,
-        size: 48,
-        color: scheme.onSurfaceVariant,
       ),
     );
   }

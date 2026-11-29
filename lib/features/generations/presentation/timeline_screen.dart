@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:focus_story/core/content/content_providers.dart';
 import 'package:focus_story/core/result.dart';
 import 'package:focus_story/core/widgets/app_bar_actions.dart';
+import 'package:focus_story/core/widgets/content_error_view.dart';
 import 'package:focus_story/core/widgets/placeholder_view.dart';
 import 'package:focus_story/features/generations/data/generations_providers.dart';
 import 'package:focus_story/features/generations/presentation/timeline_item.dart';
@@ -29,17 +30,12 @@ class TimelineScreen extends ConsumerWidget {
         AsyncData(value: Success(value: final items)) => _TimelineList(
           items: items,
         ),
-        // Mensagem genérica: o detalhe técnico do erro nunca vai para a tela.
-        AsyncData(value: Failure()) || AsyncError() => PlaceholderView(
-          message: context.l10n.timelineError,
-          action: FilledButton(
-            // Recarrega a origem dos dados; a linha do tempo, que depende
-            // dos dois, é recalculada em seguida.
-            onPressed: () => ref
-              ..invalidate(generationsProvider)
-              ..invalidate(creditsProvider),
-            child: Text(context.l10n.timelineRetry),
-          ),
+        AsyncData(value: Failure()) || AsyncError() => ContentErrorView(
+          // Recarrega a origem dos dados; a linha do tempo, que depende
+          // dos dois, é recalculada em seguida.
+          onRetry: () => ref
+            ..invalidate(generationsProvider)
+            ..invalidate(creditsProvider),
         ),
         AsyncLoading() => const _TimelineSkeleton(),
       },
