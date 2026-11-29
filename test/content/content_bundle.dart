@@ -44,7 +44,8 @@ List<String> specValuesWithoutSource(Json bundle) {
 }
 
 /// Regras que o JSON Schema não expressa: referências entre arquivos, IDs
-/// únicos, anos em ordem e arquivos de imagem presentes.
+/// únicos, anos em ordem, valor com etanol só em versão flex e arquivos de
+/// imagem presentes.
 /// Pressupõe que o bundle já passou no schema.
 List<String> integrityErrors(Json bundle) {
   final errors = <String>[];
@@ -99,9 +100,15 @@ List<String> integrityErrors(Json bundle) {
       mustExist(id, sourceIds, '$where.sourceIds');
     }
     final specs = version['specs']! as Json;
+    final fuel = (specs['fuel']! as Json)['value'];
     for (final MapEntry(key: field, value: raw) in specs.entries) {
       final spec = raw! as Json;
       mustExist(spec['sourceId'], sourceIds, '$where.specs.$field');
+      if (spec['valueEthanol'] != null && fuel != 'flex') {
+        errors.add(
+          '$where.specs.$field: valor com etanol em versão que não é flex',
+        );
+      }
     }
     final years = version['modelYears']! as Json;
     final from = years['from'] as int?;
