@@ -1,0 +1,20 @@
+# Atualizações automáticas de dependências (OWASP Mobile M2: cadeia de
+# suprimentos). Cada atualização chega como PR e passa pelo CI.
+version: 2
+updates:
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build
+
+  # Atualiza o SHA fixado das actions e o comentário com a versão.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
