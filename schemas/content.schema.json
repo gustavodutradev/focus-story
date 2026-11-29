@@ -159,10 +159,20 @@
     },
 
     "specRule": {
-      "description": "A regra central do app: valor não nulo exige fonte. Valor nulo é 'dado não encontrado' e não tem valor original.",
+      "description": "A regra central do app: valor não nulo exige fonte. Valor nulo é 'dado não encontrado' e não tem valor original nem valor com etanol.",
       "if": { "properties": { "value": { "not": { "type": "null" } } } },
       "then": { "properties": { "sourceId": { "$ref": "#/definitions/id" } } },
-      "else": { "not": { "required": ["original"] } }
+      "else": {
+        "allOf": [
+          { "not": { "required": ["original"] } },
+          { "not": { "required": ["valueEthanol"] } }
+        ]
+      }
+    },
+
+    "noEthanol": {
+      "description": "Campos que não mudam com o combustível (medidas, peso, cilindrada, marchas) não têm valor com etanol.",
+      "not": { "required": ["valueEthanol"] }
     },
 
     "numberSpec": {
@@ -175,7 +185,12 @@
             "value": { "type": ["number", "null"], "exclusiveMinimum": 0 },
             "unit": { "type": "string" },
             "sourceId": { "$ref": "#/definitions/nullableId" },
-            "original": { "$ref": "#/definitions/originalValue" }
+            "original": { "$ref": "#/definitions/originalValue" },
+            "valueEthanol": {
+              "description": "Valor com etanol, só em versões flex (o teste de integridade confere o combustível). A mesma fonte vale para os dois valores. Decisão em docs/adr/0008-valores-flex.md.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
           }
         },
         { "$ref": "#/definitions/specRule" }
@@ -210,7 +225,7 @@
       ],
       "properties": {
         "engine": { "$ref": "#/definitions/textSpec" },
-        "displacementCc": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "cm3" } } }] },
+        "displacementCc": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "$ref": "#/definitions/noEthanol" }, { "properties": { "unit": { "const": "cm3" } } }] },
         "fuel": {
           "allOf": [
             { "$ref": "#/definitions/textSpec" },
@@ -228,6 +243,7 @@
         "gears": {
           "allOf": [
             { "$ref": "#/definitions/numberSpec" },
+            { "$ref": "#/definitions/noEthanol" },
             { "properties": { "unit": { "const": "gears" }, "value": { "type": ["integer", "null"] } } }
           ]
         },
@@ -235,12 +251,12 @@
         "topSpeedKmh": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "km/h" } } }] },
         "consumptionCityKmL": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "km/l" } } }] },
         "consumptionHighwayKmL": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "km/l" } } }] },
-        "lengthMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "mm" } } }] },
-        "widthMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "mm" } } }] },
-        "heightMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "mm" } } }] },
-        "wheelbaseMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "mm" } } }] },
-        "curbWeightKg": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "kg" } } }] },
-        "trunkL": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "l" } } }] }
+        "lengthMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "$ref": "#/definitions/noEthanol" }, { "properties": { "unit": { "const": "mm" } } }] },
+        "widthMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "$ref": "#/definitions/noEthanol" }, { "properties": { "unit": { "const": "mm" } } }] },
+        "heightMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "$ref": "#/definitions/noEthanol" }, { "properties": { "unit": { "const": "mm" } } }] },
+        "wheelbaseMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "$ref": "#/definitions/noEthanol" }, { "properties": { "unit": { "const": "mm" } } }] },
+        "curbWeightKg": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "$ref": "#/definitions/noEthanol" }, { "properties": { "unit": { "const": "kg" } } }] },
+        "trunkL": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "$ref": "#/definitions/noEthanol" }, { "properties": { "unit": { "const": "l" } } }] }
       }
     }
   }
