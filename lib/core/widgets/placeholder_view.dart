@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Conteúdo provisório de uma tela ainda não implementada.
+/// Mensagem centralizada com uma ação opcional: estados vazio e de erro, e
+/// telas ainda não implementadas.
 class PlaceholderView extends StatelessWidget {
   const new({required this.message, this.action, super.key});
 
