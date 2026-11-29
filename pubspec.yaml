@@ -27,6 +27,12 @@ flutter:
   # Gera as classes de tradução a partir dos ARB (ver l10n.yaml).
   generate: true
 
+  # Conteúdo e imagens empacotados: o app funciona offline. A pasta schemas/
+  # fica de fora de propósito (só os testes usam).
+  assets:
+    - assets/content/
+    - assets/images/
+
   # Fontes empacotadas no app (sem download em tempo de execução: funciona offline
   # e não faz requisição externa). Licença SIL OFL 1.1, textos em assets/fonts/.
   fonts:
