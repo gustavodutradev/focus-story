@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "mk1-hatch",
+    "file": "images/mk1-hatch.jpg",
+    "author": "Desconhecido (publicada pelo Motor1.com)",
+    "license": "Não verificada: direitos reservados ao autor (imagem provisória)",
+    "originUrl": "https://cdn.motor1.com/images/mgl/JLeGX/s3/carros-para-sempre-ford-focus-elevou-patamar-dos-medios.webp"
+  },
+  {
+    "id": "mk1-sedan",
+    "file": "images/mk1-sedan.jpg",
+    "author": "Desconhecido (publicada pelo Motor1.com)",
+    "license": "Não verificada: direitos reservados ao autor (imagem provisória)",
+    "originUrl": "https://cdn.motor1.com/images/mgl/Pq674/s1/carros-para-sempre-ford-focus-elevou-patamar-dos-medios.jpg"
+  },
+  {
+    "id": "mk2-hatch",
+    "file": "images/mk2-hatch.jpg",
+    "author": "Desconhecido (anúncio publicado no Carro Nota 10)",
+    "license": "Não verificada: direitos reservados ao autor (imagem provisória)",
+    "originUrl": "https://www.carronota10.com.br/content/workspaces/ws10/veiculos/35392/img_g/focus-1-6-manual-em-santa-cruz-do-sul-3443657.jpg"
+  },
+  {
+    "id": "mk2-sedan",
+    "file": "images/mk2-sedan.jpg",
+    "author": "Desconhecido (publicada pelo g1)",
+    "license": "Não verificada: direitos reservados ao autor (imagem provisória)",
+    "originUrl": "https://g1.globo.com/Noticias/Carros/foto/0,,37053039-EX,00.jpg"
+  }
+]
