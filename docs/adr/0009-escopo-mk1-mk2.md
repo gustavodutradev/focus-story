@@ -24,3 +24,12 @@ completar uma enciclopédia.
 - Mk3 e Mk4 entram depois só com conteúdo (JSON + imagens), sem mudar
   telas nem modelos. O estado "geração sem versões cadastradas" já cobre
   uma geração cadastrada antes das fichas.
+
+## Imagens provisórias
+
+- As 4 imagens atuais (`assets/images/mk1-*.jpg`, `mk2-*.jpg`) vieram de
+  sites de notícias e anúncios, sem licença verificada. O `credits.json`
+  registra isso com honestidade: autor desconhecido, licença "não
+  verificada" e a URL de origem.
+- Ficam até serem trocadas por imagens com licença livre (Wikimedia
+  Commons). A troca muda só os arquivos e o `credits.json`, não o código.
