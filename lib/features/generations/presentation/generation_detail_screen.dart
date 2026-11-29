@@ -1,5 +1,6 @@
 import 'package:focus_story/core/routing/app_routes.dart';
 import 'package:focus_story/core/widgets/placeholder_view.dart';
+import 'package:focus_story/l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,14 +13,14 @@ class GenerationDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Geração $generationId')),
+      appBar: AppBar(title: Text(context.l10n.generationTitle(generationId))),
       body: PlaceholderView(
-        message: 'História, marcos, versões e pontos fortes e fracos.',
+        message: context.l10n.generationPlaceholder,
         action: FilledButton(
           onPressed: () => context.go(
             AppRoutes.generationVersion(generationId, 'mk3-br-20-titanium'),
           ),
-          child: const Text('Abrir versão de exemplo'),
+          child: Text(context.l10n.generationOpenExample),
         ),
       ),
     );

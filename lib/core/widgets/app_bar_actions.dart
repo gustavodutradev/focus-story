@@ -1,4 +1,5 @@
 import 'package:focus_story/core/routing/app_routes.dart';
+import 'package:focus_story/l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,7 +14,8 @@ class SearchAction extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       icon: const Icon(Icons.search),
-      tooltip: 'Buscar versões', // também é o rótulo lido pelo TalkBack
+      // O tooltip também é o rótulo lido pelo TalkBack.
+      tooltip: context.l10n.actionSearch,
       onPressed: () => context.push(AppRoutes.search),
     );
   }
@@ -26,7 +28,7 @@ class SettingsAction extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       icon: const Icon(Icons.settings_outlined),
-      tooltip: 'Configurações',
+      tooltip: context.l10n.actionSettings,
       onPressed: () => context.push(AppRoutes.settings),
     );
   }

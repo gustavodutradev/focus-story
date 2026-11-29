@@ -95,8 +95,33 @@ void main() {
     expect(find.text('Buscar'), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
 
-    await tester.pageBack();
+    // Não usar tester.pageBack(): ele procura o BackButton do Material
+    // embutido no SDK, e a AppBar do material_ui cria o BackButton do pacote
+    // (classe diferente, mesmo nome). Este `BackButton` vem do material_ui.
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('voltar do sistema (Android) desce a pilha da aba atual', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Abrir geração de exemplo'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Abrir versão de exemplo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Versão mk3-br-20-titanium'), findsOneWidget);
+
+    // Mesmo caminho do botão voltar do Android: o sistema pede um "pop" ao
+    // roteador, que repassa ao Navigator da aba atual.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Geração mk3'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Abrir geração de exemplo'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 }
