@@ -19,6 +19,15 @@ void main() {
     final casos = <String, void Function(Json bundle)>{
       'valor da ficha sem fonte': (b) => _spec(b, 'powerCv')['sourceId'] = null,
       'campo da ficha omitido': (b) => _specs(b).remove('trunkL'),
+      'etanol em campo que não depende do combustível': (b) =>
+          _specs(b)['trunkL'] = <String, Object?>{
+            'value': 300,
+            'valueEthanol': 310,
+            'unit': 'l',
+            'sourceId': 'fonte-exemplo',
+          },
+      'etanol sem valor com gasolina': (b) =>
+          _spec(b, 'torqueKgfm')['valueEthanol'] = 20,
       'unidade diferente da esperada': (b) =>
           _spec(b, 'powerCv')['unit'] = 'hp',
       'valor negativo': (b) => _spec(b, 'powerCv')['value'] = -1,
@@ -86,6 +95,12 @@ void main() {
       expect(integrityErrors(bundle), anyElement(contains('não existe')));
     });
 
+    test('valor com etanol em versão que não é flex', () {
+      final bundle = _validBundle();
+      _spec(bundle, 'fuel')['value'] = 'gasoline';
+      expect(integrityErrors(bundle), anyElement(contains('não é flex')));
+    });
+
     test('anos fora de ordem', () {
       final bundle = _validBundle();
       _first(bundle, 'generations')['yearEnd'] = 1999;
@@ -136,6 +151,7 @@ Json _validBundle() {
   };
   specs['powerCv'] = <String, Object?>{
     'value': 150,
+    'valueEthanol': 155,
     'unit': 'cv',
     'sourceId': 'fonte-exemplo',
     'original': {'value': 110, 'unit': 'kW'},
