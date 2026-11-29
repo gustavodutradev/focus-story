@@ -46,10 +46,22 @@
   "notFoundGoHome": "Ir para o início",
   "@notFoundGoHome": { "description": "Botão que leva à aba Gerações." },
 
-  "timelinePlaceholder": "A linha do tempo das 4 gerações aparece aqui.",
-  "@timelinePlaceholder": { "description": "Provisório até a F1." },
-  "timelineOpenExample": "Abrir geração de exemplo",
-  "@timelineOpenExample": { "description": "Provisório até a F1." },
+  "timelineLoading": "Carregando as gerações",
+  "@timelineLoading": { "description": "Rótulo de acessibilidade do esqueleto da linha do tempo." },
+  "timelineEmpty": "Nenhuma geração cadastrada ainda.",
+  "@timelineEmpty": { "description": "Linha do tempo sem nenhuma geração no conteúdo." },
+  "timelineError": "Não foi possível carregar o conteúdo do app.",
+  "@timelineError": { "description": "Erro genérico ao ler o conteúdo. Não mostra o detalhe técnico." },
+  "timelineRetry": "Tentar de novo",
+  "@timelineRetry": { "description": "Botão que recarrega o conteúdo depois de um erro." },
+  "generationYears": "{start}–{end}",
+  "@generationYears": {
+    "description": "Período da geração no card. Anos como texto, para não virar \"2.000\".",
+    "placeholders": {
+      "start": { "type": "String", "example": "2000" },
+      "end": { "type": "String", "example": "2009" }
+    }
+  },
   "generationPlaceholder": "História, marcos, versões e pontos fortes e fracos.",
   "@generationPlaceholder": { "description": "Provisório até a F2." },
   "generationOpenExample": "Abrir versão de exemplo",
