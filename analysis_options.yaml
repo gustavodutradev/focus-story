@@ -1,0 +1,13 @@
+# Regras de lint do projeto. Decisão registrada em docs/adr/0001-very-good-analysis.md.
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+
+linter:
+  rules:
+    # App, não biblioteca: documentar todo membro público geraria ruído sem valor.
+    # Comentários continuam obrigatórios onde a decisão não é óbvia.
+    public_member_api_docs: false

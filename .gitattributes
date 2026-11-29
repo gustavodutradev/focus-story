@@ -1,0 +1,20 @@
+# Normaliza texto para LF no repositório, independente do sistema de quem commita.
+# O CI roda em Linux: sem isso, `dart format --set-exit-if-changed` e os golden
+# tests falham por diferença de quebra de linha vinda do Windows.
+* text=auto eol=lf
+
+# Scripts do Windows precisam de CRLF para rodar
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binários: nunca converter
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ttf binary
+*.otf binary
+*.jar binary
+*.jks binary
+*.keystore binary
