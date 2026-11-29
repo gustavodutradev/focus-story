@@ -21,9 +21,11 @@ Future<String> fileContentLoader(String path) async {
 ContentLoader fakeContentLoader({
   List<Map<String, Object?>>? generations,
   List<Map<String, Object?>> credits = const [],
+  List<Map<String, Object?>>? sources,
 }) => memoryContentLoader({
   ContentPaths.generations: jsonEncode(generations ?? [generationJson()]),
   ContentPaths.credits: jsonEncode(credits),
+  ContentPaths.sources: jsonEncode(sources ?? [sourceJson()]),
 });
 
 /// Um item de `generations.json` com valores de teste.
@@ -58,4 +60,16 @@ Map<String, Object?> creditJson({
   'author': 'Autor',
   'license': 'CC BY-SA 4.0',
   'originUrl': 'https://commons.wikimedia.org/wiki/File:Exemplo.jpg',
+};
+
+/// Um item de `sources.json` com valores de teste.
+Map<String, Object?> sourceJson({
+  String id = 'fonte-teste',
+  String publisher = 'Editora de teste',
+}) => {
+  'id': id,
+  'title': 'Artigo de teste',
+  'publisher': publisher,
+  'url': 'https://example.com/artigo',
+  'accessedAt': '2026-11-29',
 };

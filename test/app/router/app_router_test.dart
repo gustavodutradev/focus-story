@@ -1,9 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focus_story/core/routing/app_routes.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/pump_app.dart';
 
 Finder tab(String label) => find.widgetWithText(NavigationDestination, label);
+
+/// Detalhe da geração aberto: o nome dela no título da app bar.
+Finder generationDetail() => find.widgetWithText(AppBar, 'Geração de teste');
 
 void main() {
   testWidgets('abre na aba Gerações com as 4 abas', (tester) async {
@@ -21,7 +25,7 @@ void main() {
 
     await tester.tap(find.text('Geração de teste'));
     await tester.pumpAndSettle();
-    expect(find.text('Geração mk1'), findsOneWidget);
+    expect(generationDetail(), findsOneWidget);
 
     await tester.tap(tab('Favoritos'));
     await tester.pumpAndSettle();
@@ -29,7 +33,7 @@ void main() {
 
     await tester.tap(tab('Gerações'));
     await tester.pumpAndSettle();
-    expect(find.text('Geração mk1'), findsOneWidget);
+    expect(generationDetail(), findsOneWidget);
   });
 
   testWidgets('tocar na aba atual volta para a raiz dela', (tester) async {
@@ -40,7 +44,7 @@ void main() {
     await tester.tap(tab('Gerações'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Geração mk1'), findsNothing);
+    expect(generationDetail(), findsNothing);
     expect(find.text('Geração de teste'), findsOneWidget);
   });
 
@@ -87,18 +91,19 @@ void main() {
   testWidgets('voltar do sistema (Android) desce a pilha da aba atual', (
     tester,
   ) async {
-    await pumpApp(tester);
-    await tester.tap(find.text('Geração de teste'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Abrir versão de exemplo'));
-    await tester.pumpAndSettle();
-    expect(find.text('Versão mk3-br-20-titanium'), findsOneWidget);
+    // O detalhe ainda não lista versões (F3): o endereço aninhado monta a
+    // pilha geração > ficha de uma vez, como um deep link faria.
+    await pumpApp(
+      tester,
+      location: AppRoutes.generationVersion('mk1', 'mk1-teste'),
+    );
+    expect(find.text('Versão mk1-teste'), findsOneWidget);
 
     // Mesmo caminho do botão voltar do Android: o sistema pede um "pop" ao
     // roteador, que repassa ao Navigator da aba atual.
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Geração mk1'), findsOneWidget);
+    expect(generationDetail(), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();

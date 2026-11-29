@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focus_story/core/content/content_loader.dart';
 import 'package:focus_story/features/generations/presentation/widgets/generation_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/fake_content.dart';
 import '../../../helpers/pump_app.dart';
@@ -33,7 +34,9 @@ void main() {
     await tester.tap(find.text('Geração de teste'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Geração mk1'), findsOneWidget);
+    // O detalhe mostra o nome da geração na app bar (a linha do tempo tem
+    // "Focus Story" ali; o nome no card fica fora de cena).
+    expect(find.widgetWithText(AppBar, 'Geração de teste'), findsOneWidget);
   });
 
   testWidgets('sem gerações mostra o estado vazio', (tester) async {
