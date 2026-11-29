@@ -1,0 +1,247 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Conteúdo do Focus Story",
+  "description": "Formato dos arquivos em assets/content e assets/images/credits.json, reunidos num objeto só. As referências entre arquivos (uma fonte citada existe? a geração existe?) são verificadas por teste em test/content, porque JSON Schema não expressa isso. Decisão em docs/adr/0007-modelo-de-conteudo.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generations", "versions", "procons", "sources", "credits"],
+  "properties": {
+    "generations": { "type": "array", "items": { "$ref": "#/definitions/generation" } },
+    "versions": { "type": "array", "items": { "$ref": "#/definitions/version" } },
+    "procons": { "type": "array", "items": { "$ref": "#/definitions/procon" } },
+    "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } },
+    "credits": { "type": "array", "items": { "$ref": "#/definitions/image" } }
+  },
+
+  "definitions": {
+    "id": {
+      "description": "Mesmo formato aceito nas rotas do app (isValidContentId).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "nullableId": { "anyOf": [{ "$ref": "#/definitions/id" }, { "type": "null" }] },
+    "plainText": {
+      "description": "Texto ou markdown sem HTML: '<' e '>' são proibidos (o app exibe o conteúdo como texto, nunca como HTML).",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^<>]*$"
+    },
+    "httpsUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "year": { "type": "integer", "minimum": 1990, "maximum": 2030 },
+    "nullableYear": { "anyOf": [{ "$ref": "#/definitions/year" }, { "type": "null" }] },
+    "bodyStyle": { "enum": ["hatch", "sedan", "wagon"] },
+    "market": {
+      "description": "Código de país (ISO 3166-1 alfa-2) ou EU.",
+      "type": "string",
+      "pattern": "^(EU|[A-Z]{2})$"
+    },
+
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "publisher", "url", "accessedAt"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "title": { "$ref": "#/definitions/plainText" },
+        "publisher": { "$ref": "#/definitions/plainText" },
+        "url": { "$ref": "#/definitions/httpsUrl" },
+        "accessedAt": { "type": "string", "format": "date" }
+      }
+    },
+
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "file", "author", "license", "originUrl"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "file": {
+          "description": "Caminho relativo a assets/.",
+          "type": "string",
+          "pattern": "^images/[a-z0-9]+(?:-[a-z0-9]+)*\\.(jpg|png|webp)$"
+        },
+        "author": { "$ref": "#/definitions/plainText" },
+        "license": { "$ref": "#/definitions/plainText" },
+        "originUrl": { "$ref": "#/definitions/httpsUrl" }
+      }
+    },
+
+    "milestone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year", "text", "sourceId"],
+      "properties": {
+        "year": { "$ref": "#/definitions/year" },
+        "text": { "$ref": "#/definitions/plainText" },
+        "sourceId": { "$ref": "#/definitions/id" }
+      }
+    },
+
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "yearStart", "yearEnd", "summary", "history",
+        "milestones", "bodyStyles", "imageIds", "sourceIds"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "$ref": "#/definitions/plainText" },
+        "yearStart": { "$ref": "#/definitions/year" },
+        "yearEnd": { "$ref": "#/definitions/year" },
+        "summary": { "$ref": "#/definitions/plainText" },
+        "history": { "$ref": "#/definitions/plainText" },
+        "milestones": { "type": "array", "items": { "$ref": "#/definitions/milestone" } },
+        "bodyStyles": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "$ref": "#/definitions/bodyStyle" }
+        },
+        "imageIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/id" } },
+        "sourceIds": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "$ref": "#/definitions/id" }
+        }
+      }
+    },
+
+    "procon": {
+      "description": "Ponto forte ou fraco. A fonte é obrigatória: não existe item sem fonte.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "scope", "targetId", "text", "sourceId"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "kind": { "enum": ["strength", "weakness"] },
+        "scope": { "enum": ["generation", "version"] },
+        "targetId": { "$ref": "#/definitions/id" },
+        "text": { "$ref": "#/definitions/plainText" },
+        "sourceId": { "$ref": "#/definitions/id" }
+      }
+    },
+
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "generationId", "name", "markets", "modelYears", "bodyStyle", "specs", "sourceIds"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "generationId": { "$ref": "#/definitions/id" },
+        "name": { "$ref": "#/definitions/plainText" },
+        "markets": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "$ref": "#/definitions/market" }
+        },
+        "modelYears": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from", "to"],
+          "properties": {
+            "from": { "$ref": "#/definitions/nullableYear" },
+            "to": { "$ref": "#/definitions/nullableYear" }
+          }
+        },
+        "bodyStyle": { "$ref": "#/definitions/bodyStyle" },
+        "specs": { "$ref": "#/definitions/specs" },
+        "sourceIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/id" } }
+      }
+    },
+
+    "originalValue": {
+      "description": "Valor como publicado na fonte, antes da conversão para a unidade brasileira (ex.: 110 kW, 6,5 l/100 km).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1 }
+      }
+    },
+
+    "specRule": {
+      "description": "A regra central do app: valor não nulo exige fonte. Valor nulo é 'dado não encontrado' e não tem valor original.",
+      "if": { "properties": { "value": { "not": { "type": "null" } } } },
+      "then": { "properties": { "sourceId": { "$ref": "#/definitions/id" } } },
+      "else": { "not": { "required": ["original"] } }
+    },
+
+    "numberSpec": {
+      "allOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit", "sourceId"],
+          "properties": {
+            "value": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+            "unit": { "type": "string" },
+            "sourceId": { "$ref": "#/definitions/nullableId" },
+            "original": { "$ref": "#/definitions/originalValue" }
+          }
+        },
+        { "$ref": "#/definitions/specRule" }
+      ]
+    },
+
+    "textSpec": {
+      "allOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "unit", "sourceId"],
+          "properties": {
+            "value": { "anyOf": [{ "$ref": "#/definitions/plainText" }, { "type": "null" }] },
+            "unit": { "type": "null" },
+            "sourceId": { "$ref": "#/definitions/nullableId" }
+          }
+        },
+        { "$ref": "#/definitions/specRule" }
+      ]
+    },
+
+    "specs": {
+      "description": "Todos os campos são obrigatórios: dado não encontrado é declarado com value null, nunca omitido.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine", "displacementCc", "fuel", "powerCv", "torqueKgfm",
+        "transmission", "gears", "acceleration0To100S", "topSpeedKmh",
+        "consumptionCityKmL", "consumptionHighwayKmL", "lengthMm", "widthMm",
+        "heightMm", "wheelbaseMm", "curbWeightKg", "trunkL"
+      ],
+      "properties": {
+        "engine": { "$ref": "#/definitions/textSpec" },
+        "displacementCc": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "cm3" } } }] },
+        "fuel": {
+          "allOf": [
+            { "$ref": "#/definitions/textSpec" },
+            { "properties": { "value": { "enum": ["gasoline", "flex", "diesel", "ethanol", null] } } }
+          ]
+        },
+        "powerCv": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "cv" } } }] },
+        "torqueKgfm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "kgfm" } } }] },
+        "transmission": {
+          "allOf": [
+            { "$ref": "#/definitions/textSpec" },
+            { "properties": { "value": { "enum": ["manual", "automatic", "dual-clutch", "cvt", null] } } }
+          ]
+        },
+        "gears": {
+          "allOf": [
+            { "$ref": "#/definitions/numberSpec" },
+            { "properties": { "unit": { "const": "gears" }, "value": { "type": ["integer", "null"] } } }
+          ]
+        },
+        "acceleration0To100S": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "s" } } }] },
+        "topSpeedKmh": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "km/h" } } }] },
+        "consumptionCityKmL": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "km/l" } } }] },
+        "consumptionHighwayKmL": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "km/l" } } }] },
+        "lengthMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "mm" } } }] },
+        "widthMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "mm" } } }] },
+        "heightMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "mm" } } }] },
+        "wheelbaseMm": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "mm" } } }] },
+        "curbWeightKg": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "kg" } } }] },
+        "trunkL": { "allOf": [{ "$ref": "#/definitions/numberSpec" }, { "properties": { "unit": { "const": "l" } } }] }
+      }
+    }
+  }
+}
