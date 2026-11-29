@@ -5,6 +5,8 @@ analyzer:
   exclude:
     - build/**
     - android/**
+    # Código gerado pelo gen-l10n
+    - lib/l10n/app_localizations*.dart
 
 linter:
   rules:
