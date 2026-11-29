@@ -1,4 +1,5 @@
 import 'package:focus_story/core/widgets/placeholder_view.dart';
+import 'package:focus_story/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Ficha técnica da versão (F3). Provisória até o Marco 2.
@@ -12,10 +13,8 @@ class VersionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Versão $versionId')),
-      body: const PlaceholderView(
-        message: 'Ficha técnica, pontos fortes e fracos e ações.',
-      ),
+      appBar: AppBar(title: Text(context.l10n.versionTitle(versionId))),
+      body: PlaceholderView(message: context.l10n.versionPlaceholder),
     );
   }
 }

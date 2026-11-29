@@ -1,5 +1,6 @@
 import 'package:focus_story/core/routing/app_routes.dart';
 import 'package:focus_story/core/widgets/placeholder_view.dart';
+import 'package:focus_story/l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,12 +12,12 @@ class NotFoundScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Página não encontrada')),
+      appBar: AppBar(title: Text(context.l10n.notFoundTitle)),
       body: PlaceholderView(
-        message: 'O endereço aberto não existe no app.',
+        message: context.l10n.notFoundMessage,
         action: FilledButton(
           onPressed: () => context.go(AppRoutes.timeline),
-          child: const Text('Ir para o início'),
+          child: Text(context.l10n.notFoundGoHome),
         ),
       ),
     );
