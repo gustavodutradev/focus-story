@@ -45,6 +45,16 @@ final class JsonObject {
     throw _error(key, 'URL https');
   }
 
+  /// Data no formato `AAAA-MM-DD`, como no schema (`format: date`).
+  DateTime date(String key) {
+    final value = string(key);
+    final date = _isoDate.hasMatch(value) ? DateTime.tryParse(value) : null;
+    // O DateTime.parse aceita "2026-02-30" e vira 2 de março: a volta para
+    // texto precisa bater com o original para a data ser de verdade.
+    if (date != null && _toIsoDate(date) == value) return date;
+    throw _error(key, 'data AAAA-MM-DD');
+  }
+
   List<String> strings(String key) => [
     for (final (index, item) in _read<List<Object?>>(key, 'lista').indexed)
       if (item is String) item else throw _error('$key[$index]', 'texto'),
@@ -64,3 +74,10 @@ final class JsonObject {
   FormatException _error(String key, String expected) =>
       FormatException('$path.$key: esperado $expected');
 }
+
+final _isoDate = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+
+String _toIsoDate(DateTime date) =>
+    '${date.year.toString().padLeft(4, '0')}-'
+    '${date.month.toString().padLeft(2, '0')}-'
+    '${date.day.toString().padLeft(2, '0')}';

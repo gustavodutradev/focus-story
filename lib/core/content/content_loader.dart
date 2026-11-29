@@ -10,6 +10,7 @@ import 'package:focus_story/core/result.dart';
 abstract final class ContentPaths {
   static const generations = 'assets/content/generations.json';
   static const credits = 'assets/images/credits.json';
+  static const sources = 'assets/content/sources.json';
 }
 
 /// Lê o texto de um arquivo de conteúdo pelo caminho. Lança

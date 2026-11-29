@@ -65,6 +65,17 @@ void main() {
     }
   });
 
+  test('lê data AAAA-MM-DD e recusa data inexistente ou em outro formato', () {
+    expect(object({'d': '2026-11-29'}).date('d'), DateTime(2026, 11, 29));
+    for (final date in ['2026-02-30', '29/11/2026', '2026-1-5', '']) {
+      expect(
+        () => object({'d': date}).date('d'),
+        formatError('.d'),
+        reason: date,
+      );
+    }
+  });
+
   test('recusa valor que não é objeto', () {
     expect(() => JsonObject.parse([1], 'x'), formatError('x'));
   });
