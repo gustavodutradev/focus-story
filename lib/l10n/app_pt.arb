@@ -18,11 +18,6 @@
   "actionSettings": "Configurações",
   "@actionSettings": { "description": "Dica e rótulo de acessibilidade do botão de configurações." },
 
-  "generationTitle": "Geração {generationId}",
-  "@generationTitle": {
-    "description": "Título provisório do detalhe da geração.",
-    "placeholders": { "generationId": { "type": "String", "example": "mk3" } }
-  },
   "versionTitle": "Versão {versionId}",
   "@versionTitle": {
     "description": "Título provisório da ficha da versão.",
@@ -50,10 +45,44 @@
   "@timelineLoading": { "description": "Rótulo de acessibilidade do esqueleto da linha do tempo." },
   "timelineEmpty": "Nenhuma geração cadastrada ainda.",
   "@timelineEmpty": { "description": "Linha do tempo sem nenhuma geração no conteúdo." },
-  "timelineError": "Não foi possível carregar o conteúdo do app.",
-  "@timelineError": { "description": "Erro genérico ao ler o conteúdo. Não mostra o detalhe técnico." },
-  "timelineRetry": "Tentar de novo",
-  "@timelineRetry": { "description": "Botão que recarrega o conteúdo depois de um erro." },
+  "contentLoadError": "Não foi possível carregar o conteúdo do app.",
+  "@contentLoadError": { "description": "Erro genérico ao ler o conteúdo. Não mostra o detalhe técnico." },
+  "contentRetry": "Tentar de novo",
+  "@contentRetry": { "description": "Botão que recarrega o conteúdo depois de um erro." },
+  "contentLoading": "Carregando",
+  "@contentLoading": { "description": "Rótulo de acessibilidade do indicador de carregamento." },
+  "generationNotFound": "Esta geração não existe no app.",
+  "@generationNotFound": { "description": "Detalhe aberto com um ID válido, mas que não está no conteúdo." },
+  "generationHistory": "História",
+  "@generationHistory": { "description": "Título da seção de história no detalhe da geração." },
+  "generationMilestones": "Marcos",
+  "@generationMilestones": { "description": "Título da seção de marcos (lançamento, reestilização...)." },
+  "generationSources": "Fontes",
+  "@generationSources": { "description": "Título da lista de fontes no detalhe da geração." },
+  "milestoneSource": "Fonte: {publisher}",
+  "@milestoneSource": {
+    "description": "Fonte de um marco, embaixo do texto dele.",
+    "placeholders": { "publisher": { "type": "String", "example": "Mecânica Online" } }
+  },
+  "sourceAccessedAt": "Acesso em {date}",
+  "@sourceAccessedAt": {
+    "description": "Data em que a fonte foi consultada, já formatada.",
+    "placeholders": { "date": { "type": "String", "example": "29/11/2026" } }
+  },
+  "bodyStyleHatch": "Hatch",
+  "@bodyStyleHatch": { "description": "Carroceria hatchback." },
+  "bodyStyleSedan": "Sedã",
+  "@bodyStyleSedan": { "description": "Carroceria sedã." },
+  "bodyStyleWagon": "Perua",
+  "@bodyStyleWagon": { "description": "Carroceria perua (station wagon)." },
+  "galleryPosition": "Foto {current} de {total}",
+  "@galleryPosition": {
+    "description": "Posição na galeria, lida pelo leitor de tela.",
+    "placeholders": {
+      "current": { "type": "String", "example": "1" },
+      "total": { "type": "String", "example": "2" }
+    }
+  },
   "generationYears": "{start}–{end}",
   "@generationYears": {
     "description": "Período da geração no card. Anos como texto, para não virar \"2.000\".",
@@ -62,10 +91,6 @@
       "end": { "type": "String", "example": "2009" }
     }
   },
-  "generationPlaceholder": "História, marcos, versões e pontos fortes e fracos.",
-  "@generationPlaceholder": { "description": "Provisório até a F2." },
-  "generationOpenExample": "Abrir versão de exemplo",
-  "@generationOpenExample": { "description": "Provisório até a F2." },
   "versionPlaceholder": "Ficha técnica, pontos fortes e fracos e ações.",
   "@versionPlaceholder": { "description": "Provisório até a F3." },
   "comparePlaceholder": "Escolha de 2 a 3 versões para comparar lado a lado.",
