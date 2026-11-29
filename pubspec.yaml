@@ -18,3 +18,21 @@ dev_dependencies:
   very_good_analysis: ^11.0.0
 flutter:
   uses-material-design: true
+
+  # Fontes empacotadas no app (sem download em tempo de execução: funciona offline
+  # e não faz requisição externa). Licença SIL OFL 1.1, textos em assets/fonts/.
+  fonts:
+    - family: Poppins # títulos
+      fonts:
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+    - family: Inter # corpo e números da ficha técnica (tem algarismos tabulares)
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
