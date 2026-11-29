@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": "mk1",
+    "name": "1ª geração (Mk1)",
+    "yearStart": 2000,
+    "yearEnd": 2009,
+    "summary": "O primeiro Focus vendido no Brasil, importado da Argentina.",
+    "history": "Lançado na Europa em 1998, o Focus substituiu o Escort e seguia o estilo New Edge da Ford. No Brasil, chegou em outubro de 2000, importado da Argentina, nas versões hatch de cinco portas e sedã, com motores Zetec 1.8 e 2.0 e câmbio manual de cinco marchas. A suspensão traseira multibraço dava mais estabilidade e conforto. Em 2003, o 1.8 deu lugar ao 1.6 Zetec Rocam e, em 2005, chegou o 2.0 Duratec. A produção argentina seguiu até 2008, e o modelo foi vendido no Brasil até 2009.",
+    "milestones": [
+      { "year": 2000, "text": "Chega ao Brasil, importado da Argentina, em hatch e sedã.", "sourceId": "mecanicaonline-focus-15-anos" },
+      { "year": 2003, "text": "O motor 1.8 dá lugar ao 1.6 Zetec Rocam, de 103 cv.", "sourceId": "carroblog-focus-fim-de-uma-era" },
+      { "year": 2005, "text": "Estreia o 2.0 Duratec, de 147 cv com câmbio manual.", "sourceId": "carroblog-focus-fim-de-uma-era" },
+      { "year": 2009, "text": "Fim das vendas no Brasil.", "sourceId": "wikipedia-focus-primeira-geracao" }
+    ],
+    "bodyStyles": ["hatch", "sedan"],
+    "imageIds": ["mk1-hatch", "mk1-sedan"],
+    "sourceIds": [
+      "mecanicaonline-focus-15-anos",
+      "carroblog-focus-fim-de-uma-era",
+      "automais-focus-alma-argentina",
+      "wikipedia-focus-primeira-geracao"
+    ]
+  },
+  {
+    "id": "mk2",
+    "name": "2ª geração (Mk2)",
+    "yearStart": 2008,
+    "yearEnd": 2013,
+    "summary": "Visual mais sóbrio e, a partir de 2010, motores flex.",
+    "history": "Lançado na Europa em 2004, o Focus de segunda geração só chegou ao Brasil em 2008, com um desenho mais conservador, que deixava para trás as linhas New Edge da geração anterior. Em 2010 ganhou dois motores flex de alumínio, o Sigma 1.6 16V e o Duratec 2.0 16V, além do câmbio manual IB5+ produzido no Brasil. Em 2013, deu lugar à terceira geração.",
+    "milestones": [
+      { "year": 2008, "text": "Chega ao Brasil, quatro anos depois da estreia na Europa.", "sourceId": "carroblog-focus-fim-de-uma-era" },
+      { "year": 2010, "text": "Estreiam os motores flex Sigma 1.6 e Duratec 2.0.", "sourceId": "mecanicaonline-focus-15-anos" },
+      { "year": 2013, "text": "Substituído pela terceira geração.", "sourceId": "icarros-novo-focus-2013" }
+    ],
+    "bodyStyles": ["hatch", "sedan"],
+    "imageIds": ["mk2-hatch", "mk2-sedan"],
+    "sourceIds": [
+      "carroblog-focus-fim-de-uma-era",
+      "mecanicaonline-focus-15-anos",
+      "icarros-novo-focus-2013"
+    ]
+  }
+]

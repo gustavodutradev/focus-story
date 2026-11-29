@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "id": "mecanicaonline-focus-15-anos",
+    "title": "Ford Focus comemora 15 anos de Brasil",
+    "publisher": "Mecânica Online",
+    "url": "https://mecanicaonline.com.br/2015/11/ford-focus-comemora-15-anos-de-brasil/",
+    "accessedAt": "2026-11-29"
+  },
+  {
+    "id": "carroblog-focus-fim-de-uma-era",
+    "title": "Ford Focus: o fim de uma era para o hatch que redefiniu a dinâmica de condução",
+    "publisher": "Carro.Blog.Br",
+    "url": "https://carro.blog.br/ford-focus-o-fim-de-uma-era-para-o-hatch-que-redefiniu-a-dinamica-de-conducao.html",
+    "accessedAt": "2026-11-29"
+  },
+  {
+    "id": "automais-focus-alma-argentina",
+    "title": "Ford Focus: Alma argentina com tempero brasileiro",
+    "publisher": "AutoMais",
+    "url": "https://www.automaistv.com.br/novidades/ford-focus-alma-argentina-com-tempero-brasileiro/",
+    "accessedAt": "2026-11-29"
+  },
+  {
+    "id": "wikipedia-focus-primeira-geracao",
+    "title": "Ford Focus (first generation)",
+    "publisher": "Wikipedia (em inglês)",
+    "url": "https://en.wikipedia.org/wiki/Ford_Focus_(first_generation)",
+    "accessedAt": "2026-11-29"
+  },
+  {
+    "id": "icarros-novo-focus-2013",
+    "title": "Ford declara guerra ao Golf com novo Focus",
+    "publisher": "iCarros",
+    "url": "https://www.icarros.com.br/noticias/lancamentos/ford-declara-guerra-ao-golf-com-novo-focus/15147.html",
+    "accessedAt": "2026-11-29"
+  }
+]
