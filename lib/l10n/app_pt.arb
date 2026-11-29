@@ -1,0 +1,69 @@
+{
+  "@@locale": "pt",
+
+  "appTitle": "Focus Story",
+  "@appTitle": { "description": "Nome do app (título da janela e da tela inicial)." },
+
+  "tabGenerations": "Gerações",
+  "@tabGenerations": { "description": "Aba da linha do tempo. Curto: 4 abas dividem a largura." },
+  "tabCompare": "Comparar",
+  "@tabCompare": { "description": "Aba do comparador de versões." },
+  "tabAsk": "Perguntar",
+  "@tabAsk": { "description": "Aba do assistente de IA." },
+  "tabFavorites": "Favoritos",
+  "@tabFavorites": { "description": "Aba das versões favoritas." },
+
+  "actionSearch": "Buscar versões",
+  "@actionSearch": { "description": "Dica e rótulo de acessibilidade do botão de busca." },
+  "actionSettings": "Configurações",
+  "@actionSettings": { "description": "Dica e rótulo de acessibilidade do botão de configurações." },
+
+  "generationTitle": "Geração {generationId}",
+  "@generationTitle": {
+    "description": "Título provisório do detalhe da geração.",
+    "placeholders": { "generationId": { "type": "String", "example": "mk3" } }
+  },
+  "versionTitle": "Versão {versionId}",
+  "@versionTitle": {
+    "description": "Título provisório da ficha da versão.",
+    "placeholders": { "versionId": { "type": "String", "example": "mk3-br-20-titanium" } }
+  },
+  "compareTitle": "Comparar",
+  "@compareTitle": { "description": "Título da tela do comparador." },
+  "askTitle": "Pergunte ao Focus",
+  "@askTitle": { "description": "Título da tela do assistente de IA." },
+  "favoritesTitle": "Favoritos",
+  "@favoritesTitle": { "description": "Título da tela de favoritos." },
+  "searchTitle": "Buscar",
+  "@searchTitle": { "description": "Título da tela de busca." },
+  "settingsTitle": "Configurações",
+  "@settingsTitle": { "description": "Título da tela de configurações." },
+
+  "notFoundTitle": "Página não encontrada",
+  "@notFoundTitle": { "description": "Título da tela de rota inexistente ou ID inválido." },
+  "notFoundMessage": "O endereço aberto não existe no app.",
+  "@notFoundMessage": { "description": "Mensagem genérica: não repete o endereço recebido." },
+  "notFoundGoHome": "Ir para o início",
+  "@notFoundGoHome": { "description": "Botão que leva à aba Gerações." },
+
+  "timelinePlaceholder": "A linha do tempo das 4 gerações aparece aqui.",
+  "@timelinePlaceholder": { "description": "Provisório até a F1." },
+  "timelineOpenExample": "Abrir geração de exemplo",
+  "@timelineOpenExample": { "description": "Provisório até a F1." },
+  "generationPlaceholder": "História, marcos, versões e pontos fortes e fracos.",
+  "@generationPlaceholder": { "description": "Provisório até a F2." },
+  "generationOpenExample": "Abrir versão de exemplo",
+  "@generationOpenExample": { "description": "Provisório até a F2." },
+  "versionPlaceholder": "Ficha técnica, pontos fortes e fracos e ações.",
+  "@versionPlaceholder": { "description": "Provisório até a F3." },
+  "comparePlaceholder": "Escolha de 2 a 3 versões para comparar lado a lado.",
+  "@comparePlaceholder": { "description": "Provisório até a F5." },
+  "askPlaceholder": "O assistente estará disponível em breve.",
+  "@askPlaceholder": { "description": "Provisório até o Marco 5." },
+  "favoritesPlaceholder": "Suas versões favoritas aparecem aqui.",
+  "@favoritesPlaceholder": { "description": "Provisório até a F7." },
+  "searchPlaceholder": "Busca por nome da versão ou motor, com filtros.",
+  "@searchPlaceholder": { "description": "Provisório até a F6." },
+  "settingsPlaceholder": "Tema do app e a lista de fontes e créditos.",
+  "@settingsPlaceholder": { "description": "Provisório até a F8." }
+}
