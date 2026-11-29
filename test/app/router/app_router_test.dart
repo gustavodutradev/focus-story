@@ -1,26 +1,7 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focus_story/app/app.dart';
-import 'package:focus_story/app/router/app_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Sobe o app real (tema + roteador) e, se pedido, navega para [location].
-Future<ProviderContainer> pumpApp(
-  WidgetTester tester, {
-  String? location,
-}) async {
-  final container = ProviderContainer();
-  addTearDown(container.dispose);
-  await tester.pumpWidget(
-    UncontrolledProviderScope(
-      container: container,
-      child: const FocusStoryApp(),
-    ),
-  );
-  if (location != null) container.read(routerProvider).go(location);
-  await tester.pumpAndSettle();
-  return container;
-}
+import '../../helpers/pump_app.dart';
 
 Finder tab(String label) => find.widgetWithText(NavigationDestination, label);
 
@@ -32,15 +13,15 @@ void main() {
     for (final label in ['Gerações', 'Comparar', 'Perguntar', 'Favoritos']) {
       expect(tab(label), findsOneWidget, reason: label);
     }
-    expect(find.text('Abrir geração de exemplo'), findsOneWidget);
+    expect(find.text('Geração de teste'), findsOneWidget);
   });
 
   testWidgets('cada aba guarda a própria pilha', (tester) async {
     await pumpApp(tester);
 
-    await tester.tap(find.text('Abrir geração de exemplo'));
+    await tester.tap(find.text('Geração de teste'));
     await tester.pumpAndSettle();
-    expect(find.text('Geração mk3'), findsOneWidget);
+    expect(find.text('Geração mk1'), findsOneWidget);
 
     await tester.tap(tab('Favoritos'));
     await tester.pumpAndSettle();
@@ -48,19 +29,19 @@ void main() {
 
     await tester.tap(tab('Gerações'));
     await tester.pumpAndSettle();
-    expect(find.text('Geração mk3'), findsOneWidget);
+    expect(find.text('Geração mk1'), findsOneWidget);
   });
 
   testWidgets('tocar na aba atual volta para a raiz dela', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text('Abrir geração de exemplo'));
+    await tester.tap(find.text('Geração de teste'));
     await tester.pumpAndSettle();
 
     await tester.tap(tab('Gerações'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Geração mk3'), findsNothing);
-    expect(find.text('Abrir geração de exemplo'), findsOneWidget);
+    expect(find.text('Geração mk1'), findsNothing);
+    expect(find.text('Geração de teste'), findsOneWidget);
   });
 
   testWidgets('deep link /version/<id> abre a ficha dentro das abas', (
@@ -107,7 +88,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    await tester.tap(find.text('Abrir geração de exemplo'));
+    await tester.tap(find.text('Geração de teste'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Abrir versão de exemplo'));
     await tester.pumpAndSettle();
@@ -117,11 +98,11 @@ void main() {
     // roteador, que repassa ao Navigator da aba atual.
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Geração mk3'), findsOneWidget);
+    expect(find.text('Geração mk1'), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Abrir geração de exemplo'), findsOneWidget);
+    expect(find.text('Geração de teste'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 }
